@@ -13,7 +13,7 @@ This includes the following:
 - Husky pre-push hook
 - GitHub CI/CD Actions
 - VSCode config files (settings + extensions)
-- A basic example content extension
+- A basic example content extension, which loads its content from the [template website][template-website]
 - A basic example tracker extension
 
 All extension repositories in the Inkdex GitHub Organization use this one as their base template.
@@ -48,3 +48,4 @@ Want to contribute? Read the [Contributing Guidelines][contributing-guidelines] 
 [support-guidelines]: https://github.com/inkdex/extensions/blob/master/.github/SUPPORT.md
 [registry-repository]: https://github.com/inkdex/extensions
 [contributing-guidelines]: https://github.com/inkdex/extensions/blob/master/.github/CONTRIBUTING.md
+[template-website]: https://github.com/inkdex/template-website
