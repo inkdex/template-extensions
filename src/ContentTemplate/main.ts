@@ -29,13 +29,15 @@ import {
   type TagSection,
 } from "@paperback/types";
 
-// Template content file
+// Content file
 import content from "./content.json";
-// Extension forms file
+// Forms file
 import { ContentTemplateAdvancedSearchForm, SettingsForm } from "./forms";
+// Models file
 import type { ContentTemplateSearchMetadata } from "./models";
-// Extension network file
+// Network file
 import { MainInterceptor } from "./network";
+// Config file
 import type ContentTemplateConfig from "./pbconfig";
 
 // Main extension class
@@ -92,10 +94,8 @@ export class ContentTemplateExtension implements ExtensionImpl<typeof ContentTem
   // Populates both the discover sections
   async getDiscoverSectionItems(
     section: DiscoverSection,
-    metadata: number | undefined,
+    _metadata: number | undefined,
   ): Promise<PagedResults<DiscoverSectionItem>> {
-    void metadata;
-
     let i: number = 0;
     let j: number = 1;
     let type:
@@ -144,12 +144,9 @@ export class ContentTemplateExtension implements ExtensionImpl<typeof ContentTem
   // Populates search
   async getSearchResults(
     query: SearchQuery<ContentTemplateSearchMetadata>,
-    metadata?: number,
-    sortingOption?: SortingOption,
+    _metadata?: number,
+    _sortingOption?: SortingOption,
   ): Promise<PagedResults<SearchResultItem>> {
-    void metadata;
-    void sortingOption;
-
     // Filter values now arrive via the advanced search form metadata instead of `query.filters`
     const mode = query.metadata?.mode ?? "include";
 
@@ -271,10 +268,8 @@ export class ContentTemplateExtension implements ExtensionImpl<typeof ContentTem
   }
 
   // Populates the chapter list
-  async getChapters(sourceManga: SourceManga, sinceDate?: Date): Promise<Chapter[]> {
+  async getChapters(sourceManga: SourceManga, _sinceDate?: Date): Promise<Chapter[]> {
     // Can be used to only return new chapters. Not used here, instead the whole chapter list gets returned
-    void sinceDate;
-
     for (let i = 0; i < content.length; i++) {
       const manga = content[i];
       if (!manga) continue;

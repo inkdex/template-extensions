@@ -8,7 +8,7 @@ This includes the following:
 - TypeScript config
 - oxlint config
 - oxfmt config
-- Dependabot config
+- Renovate config
 - Development setup
 - Husky pre-push hook
 - GitHub CI/CD Actions
