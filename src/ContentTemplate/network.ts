@@ -10,13 +10,10 @@ export class MainInterceptor extends PaperbackInterceptor {
   }
 
   override async interceptResponse(
-    request: Request,
-    response: Response,
+    _request: Request,
+    _response: Response,
     data: ArrayBuffer,
   ): Promise<ArrayBuffer> {
-    void request;
-    void response;
-
     return data;
   }
 }

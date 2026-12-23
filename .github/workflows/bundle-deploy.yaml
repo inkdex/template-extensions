@@ -10,13 +10,16 @@ permissions:
   contents: write
 
 concurrency:
-  group: ${{ github.ref }}-${{ github.workflow }}
+  group: bundle-deploy-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   bundle-deploy:
     name: Bundle and Deploy
     runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
     steps:
       - name: Checkout Branch
         uses: actions/checkout@v6
