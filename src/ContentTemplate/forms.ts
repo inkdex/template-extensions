@@ -1,12 +1,10 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyright © 2025 Inkdex */
 
-// TODO:
-// - Add extension specific settings
-
 import {
   AdvancedSearchForm,
   ButtonRow,
+  closureSelector,
   Form,
   InputRow,
   LabelRow,
@@ -14,14 +12,32 @@ import {
   Section,
   SelectRow,
   ToggleRow,
-  type SearchQuery,
+  type FormSectionElement,
 } from "@paperback/types";
 
-import { MODE_OPTIONS, type ContentTemplateSearchMetadata } from "./models";
+import { SEARCH_MODES, type SearchMetadata } from "./models";
+
+export function getPreferEnglishTitles(): boolean {
+  return (Application.getState("preferEnglishTitles") as boolean | undefined) ?? false;
+}
+
+export function setPreferEnglishTitles(value: boolean): void {
+  Application.setState(value, "preferEnglishTitles");
+}
 
 export class SettingsForm extends Form {
-  override getSections() {
+  override getSections(): FormSectionElement<unknown>[] {
     return [
+      Section("titles", [
+        ToggleRow("preferEnglishTitles", {
+          title: "Prefer English Titles",
+          value: getPreferEnglishTitles(),
+          onValueChange: closureSelector(this, "preferEnglishTitles", async (value) => {
+            setPreferEnglishTitles(value);
+            this.reloadForm();
+          }),
+        }),
+      ]),
       Section("playground", [
         NavigationRow("playground", {
           title: "SourceUI Playground",
@@ -32,21 +48,22 @@ export class SettingsForm extends Form {
   }
 }
 
+// Shows how forms can change while they are open. Its values are not saved.
 class SourceUIPlaygroundForm extends Form {
   private inputValue = "";
   private rowsVisible = false;
   private items: string[] = [];
 
-  override getSections() {
+  override getSections(): FormSectionElement<unknown>[] {
     return [
       Section("hideStuff", [
         ToggleRow("toggle", {
           title: "Toggles can hide rows",
           value: this.rowsVisible,
-          onValueChange: Application.Selector(
-            this as SourceUIPlaygroundForm,
-            "handleRowsVisibleChange",
-          ),
+          onValueChange: closureSelector(this, "toggle", async (value) => {
+            this.rowsVisible = value;
+            this.reloadForm();
+          }),
         }),
       ]),
 
@@ -56,10 +73,10 @@ class SourceUIPlaygroundForm extends Form {
               InputRow("input", {
                 title: "Dynamic Input",
                 value: this.inputValue,
-                onValueChange: Application.Selector(
-                  this as SourceUIPlaygroundForm,
-                  "handleInputChange",
-                ),
+                onValueChange: closureSelector(this, "input", async (value) => {
+                  this.inputValue = value;
+                  this.reloadForm();
+                }),
               }),
 
               LabelRow("boundLabel", {
@@ -70,69 +87,48 @@ class SourceUIPlaygroundForm extends Form {
             ]),
 
             Section("items", [
-              ...this.items.map((item) =>
-                LabelRow(item, {
-                  title: item,
-                }),
-              ),
+              ...this.items.map((item) => LabelRow(item, { title: item })),
 
               ButtonRow("addNewItem", {
                 title: "Add New Item",
-                onSelect: Application.Selector(this as SourceUIPlaygroundForm, "addNewItem"),
+                onSelect: closureSelector(this, "addNewItem", async () => {
+                  this.items.push(`Item ${this.items.length + 1}`);
+                  this.reloadForm();
+                }),
               }),
             ]),
           ]
         : []),
     ];
   }
-
-  async handleRowsVisibleChange(value: boolean): Promise<void> {
-    this.rowsVisible = value;
-    this.reloadForm();
-  }
-
-  async handleInputChange(value: string): Promise<void> {
-    this.inputValue = value;
-    this.reloadForm();
-  }
-
-  async addNewItem(): Promise<void> {
-    this.items.push("Item " + (this.items.length + 1));
-    this.reloadForm();
-  }
 }
 
-export class ContentTemplateAdvancedSearchForm extends AdvancedSearchForm {
-  private mode: "include" | "exclude";
+export class SearchForm extends AdvancedSearchForm {
+  private mode: SearchMetadata["mode"];
 
-  constructor(searchQuery: SearchQuery<ContentTemplateSearchMetadata>) {
+  constructor(metadata: SearchMetadata | undefined) {
     super();
-    this.mode = searchQuery.metadata?.mode ?? "include";
+    this.mode = metadata?.mode ?? "include";
   }
 
-  override getSections() {
+  override getSections(): FormSectionElement<unknown>[] {
     return [
-      Section("filter", [
+      Section("filters", [
         SelectRow("mode", {
-          title: "Search Filter Template",
+          title: "Titles That Match",
           value: [this.mode],
-          options: MODE_OPTIONS,
+          options: SEARCH_MODES,
           minItemCount: 1,
           maxItemCount: 1,
-          onValueChange: Application.Selector(
-            this as ContentTemplateAdvancedSearchForm,
-            "handleModeChange",
-          ),
+          onValueChange: closureSelector(this, "mode", async (value) => {
+            this.mode = value[0] === "exclude" ? "exclude" : "include";
+          }),
         }),
       ]),
     ];
   }
 
-  async handleModeChange(value: string[]): Promise<void> {
-    this.mode = value[0] === "exclude" ? "exclude" : "include";
-  }
-
-  override getSearchQueryMetadata(): ContentTemplateSearchMetadata {
+  override getSearchQueryMetadata(): SearchMetadata {
     return { mode: this.mode };
   }
 }
