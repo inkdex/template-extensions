@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+#
+# SPDX-License-Identifier: CC0-1.0
+
 name: Registry Management
 
 on:
