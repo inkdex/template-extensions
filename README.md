@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # Template Extensions
 
 Paperback extensions designed as templates to help developers get started quickly.
@@ -12,6 +18,7 @@ This includes the following:
 - Development setup
 - Husky pre-push hook
 - GitHub CI/CD Actions
+- REUSE licensing setup
 - VSCode config files (settings + extensions)
 - A basic example content extension, which loads its content from the [template website][template-website]
 - A basic example tracker extension
