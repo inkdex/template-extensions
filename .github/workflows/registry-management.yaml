@@ -10,16 +10,18 @@ on:
       - Bundle and Deploy
     types:
       - completed
-  workflow_dispatch:
+    branches:
+      - "*/stable"
+      - "*/testing"
 
 permissions: {}
 
 concurrency:
-  group: registry-management-${{ github.ref }}
+  group: registry-management-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: true
 
 jobs:
-  registry-update:
+  registry-management:
     name: Registry Management
     runs-on: ubuntu-latest
     steps:
@@ -34,7 +36,7 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           REPOSITORY: ${{ github.repository }}
-          BRANCH: ${{ github.ref_name }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
         run: |
           gh api \
             --method POST \

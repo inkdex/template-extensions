@@ -13,13 +13,12 @@ on:
   schedule:
     - cron: "0 * * * *"
   pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: test-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  group: test-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

@@ -6,13 +6,12 @@ name: Conformance Checks
 
 on:
   pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: conformance-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  group: conformance-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

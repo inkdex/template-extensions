@@ -6,13 +6,12 @@ name: REUSE Compliance
 
 on:
   pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: reuse-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  group: reuse-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -22,7 +21,5 @@ jobs:
     steps:
       - name: Checkout Branch
         uses: actions/checkout@v6
-        with:
-          persist-credentials: false
       - name: Run REUSE Compliance Checks
         uses: fsfe/reuse-action@v6
