@@ -38,6 +38,7 @@ jobs:
     concurrency:
       group: gh-pages
       cancel-in-progress: false
+      queue: max
     steps:
       - name: Checkout Branch
         uses: actions/checkout@v6

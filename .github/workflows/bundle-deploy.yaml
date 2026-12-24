@@ -8,7 +8,6 @@ on:
   push:
     branches:
       - "[0-9]+.[0-9]+/*"
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -24,6 +23,7 @@ jobs:
     concurrency:
       group: gh-pages
       cancel-in-progress: false
+      queue: max
     steps:
       - name: Checkout Branch
         uses: actions/checkout@v6
