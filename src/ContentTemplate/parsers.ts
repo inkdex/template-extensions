@@ -31,6 +31,7 @@ export function parseTitleList(body: string): ParsedTitleList {
         title: useEnglishTitle ? englishTitle : originalTitle,
         subtitle: useEnglishTitle ? originalTitle : englishTitle,
         imageUrl: parseImageUrl($("img", element).attr("src")),
+        contentRating: parseContentRating($(element).attr("data-content-rating")),
       };
     });
 
@@ -52,22 +53,13 @@ export function parseMangaDetails(body: string): MangaInfo {
   const englishTitle = titles[1];
   const primaryTitle = getPreferEnglishTitles() && englishTitle ? englishTitle : originalTitle;
 
-  let contentRating = ContentRating.EVERYONE;
-  switch ($("dd.content-rating").text().trim()) {
-    case "Mature":
-      contentRating = ContentRating.MATURE;
-      break;
-    case "Adult":
-      contentRating = ContentRating.ADULT;
-      break;
-  }
-
   return {
     primaryTitle,
     secondaryTitles: titles.filter((title) => title !== primaryTitle),
     thumbnailUrl: parseImageUrl($("img.cover").attr("src")),
     synopsis: $("p.synopsis").text().trim(),
-    contentRating,
+    contentRating:
+      parseContentRating($("dd.content-rating").text().trim()) ?? ContentRating.EVERYONE,
     author: $("dd.author").text().trim() || undefined,
     status: $("dd.status").text().trim() || undefined,
     rating: Number($("dd.rating").text()) || undefined,
@@ -77,6 +69,19 @@ export function parseMangaDetails(body: string): MangaInfo {
       { id: "tags", title: "Tags", tags: parseTags($, "ul.tags a") },
     ],
   };
+}
+
+function parseContentRating(rating: string | undefined): ContentRating | undefined {
+  switch (rating) {
+    case "Everyone":
+      return ContentRating.EVERYONE;
+    case "Mature":
+      return ContentRating.MATURE;
+    case "Adult":
+      return ContentRating.ADULT;
+    default:
+      return undefined;
+  }
 }
 
 // The website uses relative image paths, while the app needs full URLs
