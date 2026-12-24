@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import type { Chapter, Tag } from "@paperback/types";
+import type { Chapter, ContentRating, Tag } from "@paperback/types";
 
 // The example website, from https://github.com/inkdex/template-website
 export const DOMAIN = "https://inkdex.github.io/template-website";
@@ -21,7 +21,13 @@ export type PageMetadata = {
 };
 
 export type ParsedTitleList = {
-  items: { mangaId: string; title: string; subtitle: string; imageUrl: string }[];
+  items: {
+    mangaId: string;
+    title: string;
+    subtitle: string;
+    imageUrl: string;
+    contentRating: ContentRating | undefined;
+  }[];
   hasNextPage: boolean;
 };
 
