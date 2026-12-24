@@ -7,14 +7,10 @@ path = [
   "tsconfig.json",
   ".oxfmtrc.json",
   ".oxlintrc.json",
+  ".github/pull_request_template.md",
   ".github/renovate.json",
   ".vscode/*.json",
 ]
-SPDX-FileCopyrightText = "2026 The Inkdex maintainers"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = ".github/pull_request_template.md"
 SPDX-FileCopyrightText = "2026 The Inkdex maintainers"
 SPDX-License-Identifier = "CC0-1.0"
 
