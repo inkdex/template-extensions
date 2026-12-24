@@ -1,8 +1,8 @@
 {
-  "buildTime": "2026-12-24T08:55:21.345Z",
+  "buildTime": "2026-12-24T09:02:33.606Z",
   "builtWith": {
-    "toolchain": "1.0.0-alpha.92",
-    "types": "1.0.0-alpha.92"
+    "toolchain": "1.0.0-alpha.95",
+    "types": "1.0.0-alpha.95"
   },
   "repository": {
     "name": "Template Extensions (0.9)",
@@ -12,7 +12,7 @@
     {
       "name": "Content Template",
       "description": "Template that shows the functionality of content providing extensions.",
-      "version": "1.0.0-alpha.4",
+      "version": "1.0.0",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "SAFE",
