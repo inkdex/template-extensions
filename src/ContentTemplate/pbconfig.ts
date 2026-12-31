@@ -12,9 +12,9 @@ import {
 import { ContentRating, SourceIntents, type ExtensionInfo } from "@paperback/types";
 
 export default {
-  name: "Content Template",
-  description: "Template that shows the functionality of content providing extensions.",
-  version: "1.2.0",
+  name: "ContentTemplate",
+  description: "Extension that pulls content from inkdex.github.io/template-website.",
+  version: "1.2.1",
   icon: "icon.png",
   language: "en",
   contentRating: ContentRating.EVERYONE,
