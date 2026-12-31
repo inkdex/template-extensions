@@ -1,5 +1,5 @@
 {
-  "buildTime": "2026-12-26T12:14:48.636Z",
+  "buildTime": "2026-12-31T11:05:05.371Z",
   "builtWith": {
     "toolchain": "1.0.0-alpha.95",
     "types": "1.0.0-alpha.95"
@@ -10,9 +10,9 @@
   },
   "sources": [
     {
-      "name": "Content Template",
-      "description": "Template that shows the functionality of content providing extensions.",
-      "version": "1.2.0",
+      "name": "ContentTemplate",
+      "description": "Extension that pulls content from inkdex.github.io/template-website.",
+      "version": "1.2.1",
       "icon": "icon.png",
       "language": "en",
       "contentRating": "SAFE",
