@@ -27,11 +27,11 @@ All extension repositories in the Inkdex GitHub Organization use this one as the
 
 ## Available Extensions
 
-### Content Template
+### ContentTemplate
 
 Template that shows the functionality of content providing extensions.
 
-### Tracker Template
+### TrackerTemplate
 
 Template that shows the functionality of tracking and collection management providing extensions.
 

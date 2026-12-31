@@ -118,7 +118,8 @@ export class SearchForm extends AdvancedSearchForm {
         SelectRow("mode", {
           title: "Titles That Match",
           value: [this.mode],
-          options: SEARCH_MODES,
+          layout: "list",
+          items: SEARCH_MODES,
           minItemCount: 1,
           maxItemCount: 1,
           onValueChange: closureSelector(this, "mode", async (value) => {
